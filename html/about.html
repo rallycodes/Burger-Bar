@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet" />
+    <title>About Us - The Burger Bar</title>
+    <style>
+      .main-about { background-color: #f0f0cc; padding: 120px 0 80px; }
+      .about-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+      .about-header { text-align: center; margin-bottom: 60px; }
+      .about-header h1 { font-family: "Lilita One", sans-serif; font-size: 3.5rem; color: #000; text-transform: uppercase; margin-bottom: 20px; }
+      .about-header p { font-family: "Roboto Slab", serif; font-size: 1.2rem; max-width: 800px; margin: 0 auto; line-height: 1.6; }
+      .about-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 50px; margin-bottom: 80px; }
+      .about-image { border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+      .about-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .about-content { display: flex; flex-direction: column; justify-content: center; }
+      .about-content h2 { font-family: "Lilita One", sans-serif; font-size: 2.5rem; color: #000; margin-bottom: 20px; text-transform: uppercase; }
+      .about-content p { font-family: "Roboto Slab", serif; font-size: 1.1rem; line-height: 1.8; margin-bottom: 20px; }
+      .values-section { text-align: center; margin-bottom: 80px; }
+      .values-section h2 { font-family: "Lilita One", sans-serif; font-size: 2.5rem; color: #000; margin-bottom: 50px; text-transform: uppercase; }
+      .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+      .value-card { background-color: #fff; padding: 40px 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease; }
+      .value-card:hover { transform: translateY(-10px); }
+      .value-card img { width: 60px; height: 60px; margin-bottom: 20px; }
+      .value-card h3 { font-family: "Lilita One", sans-serif; font-size: 1.5rem; color: #000; margin-bottom: 15px; text-transform: uppercase; }
+      .value-card p { font-family: "Roboto Slab", serif; font-size: 1rem; line-height: 1.6; }
+      .team-section { text-align: center; margin-bottom: 80px; }
+      .team-section h2 { font-family: "Lilita One", sans-serif; font-size: 2.5rem; color: #000; margin-bottom: 50px; text-transform: uppercase; }
+      .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+      .team-member { background-color: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease; }
+      .team-member:hover { transform: translateY(-10px); }
+      .team-member img { width: 100%; height: 250px; object-fit: cover; }
+      .team-member-info { padding: 20px; }
+      .team-member-info h3 { font-family: "Lilita One", sans-serif; font-size: 1.3rem; color: #000; margin-bottom: 5px; }
+      .team-member-info p { font-family: "Roboto Slab", serif; font-size: 0.9rem; color: #666; margin-bottom: 15px; }
+      .cta-section { text-align: center; background-color: #000; padding: 80px 20px; border-radius: 10px; margin-bottom: 80px; }
+      .cta-section h2 { font-family: "Lilita One", sans-serif; font-size: 2.5rem; color: #fff; margin-bottom: 20px; text-transform: uppercase; }
+      .cta-section p { font-family: "Roboto Slab", serif; font-size: 1.2rem; color: #fff; max-width: 800px; margin: 0 auto 30px; line-height: 1.6; }
+      .cta-buttons { display: flex; justify-content: center; gap: 20px; }
+      .cta-button { display: inline-block; padding: 15px 30px; border-radius: 30px; font-family: "Lilita One", sans-serif; font-size: 1.1rem; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: all 0.3s ease; }
+      .cta-button.primary { background-color: red; color: white; border: none; }
+      .cta-button.secondary { background-color: transparent; color: white; border: 2px solid white; }
+      .cta-button.primary:hover { background-color: white; color: black; }
+      .cta-button.secondary:hover { background-color: white; color: black; }
+      @media screen and (max-width: 1024px) { .team-grid { grid-template-columns: repeat(3, 1fr); } }
+      @media screen and (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } .values-grid { grid-template-columns: repeat(2, 1fr); } .team-grid { grid-template-columns: repeat(2, 1fr); } .about-header h1 { font-size: 3rem; } .about-content h2, .values-section h2, .team-section h2, .cta-section h2 { font-size: 2rem; } }
+      @media screen and (max-width: 480px) { .values-grid, .team-grid { grid-template-columns: 1fr; } .about-header h1 { font-size: 2.5rem; } .cta-buttons { flex-direction: column; gap: 15px; } .about-section { padding: 100px 0 60px; } }
+    </style>
+  </head>
+
+  <body>
+    <div class="welcomepage">
+      <special-header></special-header>
+      <section class="mainpage">
+        <div class="slogan">
+          <h1>about us</h1>
+        </div>
+      </section>
+    </div>
+
+    <section class="about-section main-about">
+      <div class="about-container">
+        <div class="about-header">
+          <h1>About The Burger Bar</h1>
+          <p>
+            We've been creating the perfect burger experience since 2010. We're passionate about quality ingredients, bold flavors, and a welcoming atmosphere for everyone.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-image">
+            <img src="/images/large-3WH5xy5dE-transformed-Photoroom.png" alt="Our Story" />
+          </div>
+          <div class="about-content">
+            <h2>Our Story</h2>
+            <p>
+              The Burger Bar started with a simple idea: create the perfect burger using only the finest ingredients. Founded in 2010 by Chef Michael Rodriguez, our first location had just five signature burgers on the menu.
+            </p>
+            <p>
+              What began as a passion project quickly earned a loyal following. People lined up for our burgers made from locally sourced beef, fresh vegetables, and our secret house sauce — a recipe we've kept close ever since.
+            </p>
+            <p>
+              Over the years, we've opened several locations, but our core mission has never changed: serve the best burgers in a friendly, welcoming environment, without ever compromising on quality.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-content">
+            <h2>Our Philosophy</h2>
+            <p>
+              At The Burger Bar, we believe a great burger starts with great ingredients. That's why we partner with local farmers and suppliers who share our commitment to quality and sustainability.
+            </p>
+            <p>
+              Our beef is 100% grass-fed, free of antibiotics and hormones. Our vegetables are sourced locally whenever possible, our buns are baked fresh every day, and our sauces are made in-house — we never cut corners on quality.
+            </p>
+            <p>
+              But a great burger isn't just about ingredients — it's about craft. Our chefs are skilled in the art of burger making, from the right grind to the ideal cooking temperature. Every burger that leaves our kitchen is a masterpiece of flavor and texture.
+            </p>
+          </div>
+          <div class="about-image">
+            <img src="/images/large-3WH5xy5dE-transformed-Photoroom.png" alt="Our Philosophy" />
+          </div>
+        </div>
+
+        <div class="values-section">
+          <h2>Our Values</h2>
+          <div class="values-grid">
+            <div class="value-card">
+              <img src="/images/large-3WH5xy5dE-transformed-Photoroom.png" alt="Quality" />
+              <h3>Quality</h3>
+              <p>
+                We never compromise on ingredients. From premium beef to freshly baked buns, quality always comes first.
+              </p>
+            </div>
+            <div class="value-card">
+              <img src="/images/large-3WH5xy5dE-transformed-Photoroom.png" alt="Sustainability" />
+              <h3>Sustainability</h3>
+              <p>
+                We take an environmentally responsible approach: using local ingredients, reducing waste, and choosing eco-friendly packaging.
+              </p>
+            </div>
+            <div class="value-card">
+              <img src="/images/large-3WH5xy5dE-transformed-Photoroom.png" alt="Community" />
+              <h3>Community</h3>
+              <p>
+                We partner with local charities and events to give back to the communities we serve.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="team-section">
+          <h2>Meet Our Team</h2>
+          <div class="team-grid">
+            <div class="team-member">
+              <img src="/images/360_F_776175668_PSIzzWW3G2g3ZzTyUfxOburGoQaCP6q3.jpg" alt="Fazil Qurbanov" />
+              <div class="team-member-info">
+                <h3>Fazil Qurbanov</h3>
+                <p>Founder & Head Chef</p>
+              </div>
+            </div>
+            <div class="team-member">
+              <img src="/images/360_F_720370273_jcKUosh2tqYH7ROIvsCwxBQcXITF877l.jpg" alt="Xeyale Aliyeva" />
+              <div class="team-member-info">
+                <h3>Xeyale Aliyeva</h3>
+                <p>Head Chef</p>
+              </div>
+            </div>
+            <div class="team-member">
+              <img src="/images/360_F_633176012_WhI7BmdkEfk51lkDT5RL9ntNpnMjmRMv.jpg" alt="Nihad Rustemov" />
+              <div class="team-member-info">
+                <h3>Nihad Rustemov</h3>
+                <p>Operations Manager</p>
+              </div>
+            </div>
+            <div class="team-member">
+              <img src="/images/360_F_725301102_RifRmIrZh6ho5BP6e3Jpsy7xBzlkO6jG.jpg" alt="Ayten Meherremova" />
+              <div class="team-member-info">
+                <h3>Ayten Meherremova</h3>
+                <p>Sustainability Director</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-section">
+          <h2>Join The Burger Bar Family</h2>
+          <p>
+            Whether you're looking for a delicious meal, a place to celebrate with friends and family, or a career in the food industry — we welcome you to the Burger Bar family.
+          </p>
+          <div class="cta-buttons">
+            <a href="#" class="cta-button primary">Order Now</a>
+            <a href="/contact.html" class="cta-button secondary">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <special-footer></special-footer>
+    <script src="/js/mobile-nav.js"></script>
+    <script src="/js/header.js"></script>
+  </body>
+</html>

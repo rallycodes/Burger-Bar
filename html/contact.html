@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <title>Contact Us - The Burger Bar</title>
+    <style>
+      .contact-section { background-color: #f0f0cc; padding: 120px 0 80px; }
+      .contact-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+      .contact-header { text-align: center; margin-bottom: 60px; }
+      .contact-header h1 { font-family: "Lilita One", sans-serif; font-size: 3.5rem; color: #000; text-transform: uppercase; margin-bottom: 20px; }
+      .contact-header p { font-family: "Roboto Slab", serif; font-size: 1.2rem; max-width: 800px; margin: 0 auto; line-height: 1.6; }
+      .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 50px; margin-bottom: 80px; }
+      .main-contact { background-color: #fff; border-radius: 10px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+      .contact-info h2 { font-family: "Lilita One", sans-serif; font-size: 2rem; color: #000; margin-bottom: 30px; text-transform: uppercase; }
+      .contact-details { margin-bottom: 40px; }
+      .contact-item { display: flex; align-items: flex-start; margin-bottom: 25px; }
+      .contact-icon { width: 50px; height: 50px; background-color: #f0f0cc; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 20px; flex-shrink: 0; }
+      .contact-icon i { font-size: 20px; color: #000; }
+      .contact-text h3 { font-family: "Lilita One", sans-serif; font-size: 1.2rem; color: #000; margin-bottom: 5px; }
+      .contact-text p, .contact-text a { font-family: "Roboto Slab", serif; font-size: 1rem; color: #666; line-height: 1.6; text-decoration: none; }
+      .contact-text a:hover { color: red; }
+      .business-hours { margin-top: 40px; }
+      .business-hours h3 { font-family: "Lilita One", sans-serif; font-size: 1.5rem; color: #000; margin-bottom: 20px; text-transform: uppercase; }
+      .hours-item { display: flex; justify-content: space-between; font-family: "Roboto Slab", serif; padding: 10px 0; border-bottom: 1px dashed #ddd; }
+      .hours-item:last-child { border-bottom: none; }
+      .day { font-weight: 600; color: #000; }
+      .time { color: #666; }
+      .contact-form { background-color: #fff; border-radius: 10px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+      .contact-form h2 { font-family: "Lilita One", sans-serif; font-size: 2rem; color: #000; margin-bottom: 30px; text-transform: uppercase; }
+      .form-group { margin-bottom: 20px; }
+      .form-group label { display: block; font-family: "Roboto Slab", serif; font-weight: 600; margin-bottom: 8px; color: #000; }
+      .form-control { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 8px; font-family: "Roboto Slab", serif; font-size: 1rem; transition: border-color 0.3s ease; }
+      .form-control:focus { outline: none; border-color: #000; }
+      textarea.form-control { min-height: 150px; resize: vertical; }
+      .submit-btn { background-color: red; color: white; border: none; padding: 15px 30px; border-radius: 30px; font-family: "Lilita One", sans-serif; font-size: 1.1rem; text-transform: uppercase; cursor: pointer; transition: all 0.3s ease; display: inline-block; margin-top: 10px; }
+      .submit-btn:hover { background-color: #000; transform: translateY(-3px); }
+      .map-section { margin-bottom: 80px; }
+      .map-container { border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); height: 450px; }
+      .map-container iframe { width: 100%; height: 100%; border: 0; }
+      .faq-section { margin-bottom: 80px; }
+      .faq-section h2 { font-family: "Lilita One", sans-serif; font-size: 2.5rem; color: #000; margin-bottom: 40px; text-transform: uppercase; text-align: center; }
+      .faq-container { max-width: 900px; margin: 0 auto; }
+      .faq-item { background-color: #fff; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); overflow: hidden; }
+      .faq-question { padding: 20px 30px; background-color: #fff; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background-color 0.3s ease; }
+      .faq-question:hover { background-color: #f9f9f9; }
+      .faq-question h3 { font-family: "Lilita One", sans-serif; font-size: 1.3rem; color: #000; margin: 0; }
+      .faq-question i { font-size: 1.2rem; color: #000; transition: transform 0.3s ease; }
+      .faq-answer { padding: 0 30px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+      .faq-answer p { font-family: "Roboto Slab", serif; font-size: 1rem; color: #666; line-height: 1.6; padding-bottom: 20px; }
+      .faq-item.active .faq-question { background-color: #f0f0cc; }
+      .faq-item.active .faq-question i { transform: rotate(180deg); }
+      .faq-item.active .faq-answer { max-height: 300px; padding-top: 20px; }
+      .cta-section { text-align: center; background-color: #000; padding: 80px 20px; border-radius: 10px; margin-bottom: 80px; }
+      .cta-section h2 { font-family: "Lilita One", sans-serif; font-size: 2.5rem; color: #fff; margin-bottom: 20px; text-transform: uppercase; }
+      .cta-section p { font-family: "Roboto Slab", serif; font-size: 1.2rem; color: #fff; max-width: 800px; margin: 0 auto 30px; line-height: 1.6; }
+      .cta-buttons { display: flex; justify-content: center; gap: 20px; }
+      .cta-button { display: inline-block; padding: 15px 30px; border-radius: 30px; font-family: "Lilita One", sans-serif; font-size: 1.1rem; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: all 0.3s ease; }
+      .cta-button.primary { background-color: red; color: white; border: none; }
+      .cta-button.secondary { background-color: transparent; color: white; border: 2px solid white; }
+      .cta-button.primary:hover { background-color: white; color: black; }
+      .cta-button.secondary:hover { background-color: white; color: black; }
+      @media screen and (max-width: 1024px) { .contact-header h1 { font-size: 3rem; } }
+      @media screen and (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } .contact-header h1 { font-size: 2.5rem; } .contact-info h2, .contact-form h2, .faq-section h2, .cta-section h2 { font-size: 2rem; } .map-container { height: 350px; } .cta-buttons { flex-direction: column; gap: 15px; max-width: 300px; margin: 0 auto; } }
+      @media screen and (max-width: 480px) { .contact-header h1 { font-size: 2rem; } .contact-info, .contact-form { padding: 30px 20px; } .contact-icon { width: 40px; height: 40px; } .contact-icon i { font-size: 16px; } .faq-question h3 { font-size: 1.1rem; } .map-container { height: 250px; } .contact-section { padding: 100px 0 60px; } }
+    </style>
+  </head>
+
+  <body>
+    <special-header></special-header>
+
+    <section class="contact-section">
+      <div class="contact-container" style="margin-top: 40px">
+        <div class="contact-header">
+          <h1>Contact Us</h1>
+          <p>
+            Have a question, some feedback, or just want to say hello? We'd love to hear from you! Reach out using any of the methods below.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info main-contact">
+            <h2>Get In Touch</h2>
+
+            <div class="contact-details">
+              <div class="contact-item">
+                <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="contact-text">
+                  <h3>Our Address</h3>
+                  <p>123 Burger Street, Food District<br />Baku, AZ 1001</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                <div class="contact-text">
+                  <h3>Phone Number</h3>
+                  <p><a href="tel:+994551234567">(055) 123-45-67</a></p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <div class="contact-text">
+                  <h3>Email Address</h3>
+                  <p><a href="mailto:info@theburgerbar.com">info@theburgerbar.com</a></p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon"><i class="fas fa-comments"></i></div>
+                <div class="contact-text">
+                  <h3>Social Media</h3>
+                  <p>Follow us on social media for updates, promotions, and more!</p>
+                  <div style="margin-top: 10px">
+                    <a href="#" style="margin-right: 15px"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" style="margin-right: 15px"><i class="fab fa-twitter"></i></a>
+                    <a href="#" style="margin-right: 15px"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="business-hours">
+              <h3>Business Hours</h3>
+              <div class="hours-item">
+                <span class="day">Monday - Thursday</span>
+                <span class="time">11:00 - 22:00</span>
+              </div>
+              <div class="hours-item">
+                <span class="day">Friday - Saturday</span>
+                <span class="time">11:00 - 23:00</span>
+              </div>
+              <div class="hours-item">
+                <span class="day">Sunday</span>
+                <span class="time">12:00 - 21:00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form">
+            <h2>Send Us a Message</h2>
+            <form id="contactForm">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Your Email</label>
+                <input type="email" id="email" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Your Phone Number</label>
+                <input type="tel" id="phone" class="form-control" />
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <select id="subject" class="form-control" required>
+                  <option value="" selected disabled>Select a subject</option>
+                  <option value="general">General Inquiry</option>
+                  <option value="reservation">Reservation</option>
+                  <option value="feedback">Feedback</option>
+                  <option value="career">Career Opportunity</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Your Message</label>
+                <textarea id="message" class="form-control" required></textarea>
+              </div>
+
+              <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="map-section">
+          <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.215573814098!2d-73.99740792346016!3d40.75097623440101!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1695590294317!5m2!1sen!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+
+        <div class="faq-section">
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-container">
+            <div class="faq-item">
+              <div class="faq-question">
+                <h3>Do you accept reservations?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>Yes, we accept reservations for groups of 6 or more. For smaller groups, we operate on a first-come, first-served basis. You can call us or book through our website.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <h3>Do you have vegetarian or vegan options?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>Absolutely! Our menu includes several delicious vegetarian and vegan burger options, including our popular Meatless Burger. Most menu items can be customized to meet dietary requirements.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <h3>Do you offer catering services?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>Yes, we offer catering for events of all sizes. Our catering menu includes burger bars, boxed lunches, and party platters. Please place orders at least 48 hours in advance.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <h3>Are you hiring?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>We're always looking for passionate people to join our team! Check the Careers section for current openings, or stop by any of our locations to apply in person.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <h3>Do you offer delivery?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>Yes, we accept orders through our website and popular delivery apps. Delivery radius is approximately 5 km per location. You can order online or call us directly.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-section">
+          <h2>Ready to Order?</h2>
+          <p>
+            Skip the wait and order your favorite burger for pickup or delivery. Just a few clicks away from satisfying your burger cravings!
+          </p>
+          <div class="cta-buttons">
+            <a href="/index.html" class="cta-button primary">Order Now</a>
+            <a href="/index.html" class="cta-button secondary">View Menu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <special-footer></special-footer>
+    <script src="/js/mobile-nav.js"></script>
+    <script src="/js/header.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const faqItems = document.querySelectorAll(".faq-item");
+        faqItems.forEach((item) => {
+          const question = item.querySelector(".faq-question");
+          question.addEventListener("click", () => {
+            faqItems.forEach((otherItem) => {
+              if (otherItem !== item && otherItem.classList.contains("active")) {
+                otherItem.classList.remove("active");
+              }
+            });
+            item.classList.toggle("active");
+          });
+        });
+      });
+
+      document.getElementById("contactForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const message = document.getElementById("message").value;
+        alert(`Thank you, ${name}! Your message has been sent. We'll get back to you at ${email} shortly.`);
+        this.reset();
+      });
+    </script>
+  </body>
+</html>

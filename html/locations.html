@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <title>Locations - The Burger Bar</title>
+    <style>
+      .locations-section { background-color: #f0f0cc; padding: 120px 0 80px; }
+      .locations-container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+      .locations-header { text-align: center; margin-bottom: 60px; }
+      .locations-header h1 { font-family: "Lilita One", sans-serif; font-size: 3.5rem; color: #000; text-transform: uppercase; margin-bottom: 20px; }
+      .locations-header p { font-family: "Roboto Slab", serif; font-size: 1.2rem; max-width: 800px; margin: 0 auto; line-height: 1.6; }
+      .search-filter { background-color: #fff; border-radius: 10px; padding: 30px; margin-bottom: 50px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+      .search-filter h2 { font-family: "Lilita One", sans-serif; font-size: 1.8rem; margin-bottom: 20px; }
+      .search-container { display: flex; flex-wrap: wrap; gap: 15px; }
+      .search-input { flex: 1; min-width: 250px; position: relative; }
+      .search-input input { width: 100%; padding: 15px 15px 15px 45px; border: 2px solid #ddd; border-radius: 5px; font-family: "Roboto Slab", serif; font-size: 1rem; }
+      .search-input i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #777; }
+      .filter-options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+      .filter-option { padding: 8px 15px; background-color: #f0f0cc; border-radius: 20px; font-family: "Roboto Slab", serif; font-size: 0.9rem; cursor: pointer; transition: all 0.3s ease; }
+      .filter-option:hover, .filter-option.active { background-color: #ff2e2e; color: white; }
+      .map-container { height: 500px; border-radius: 10px; overflow: hidden; margin-bottom: 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+      .map-container iframe { width: 100%; height: 100%; border: none; }
+      .locations-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 30px; margin-bottom: 60px; }
+      .location-card { background-color: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+      .location-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+      .location-image { height: 200px; overflow: hidden; }
+      .location-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+      .location-card:hover .location-image img { transform: scale(1.1); }
+      .location-details { padding: 25px; }
+      .location-name { font-family: "Lilita One", sans-serif; font-size: 1.5rem; margin-bottom: 10px; color: #000; }
+      .location-address { font-family: "Roboto Slab", serif; font-size: 1rem; color: #555; margin-bottom: 15px; line-height: 1.4; }
+      .location-features { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+      .feature-tag { background-color: #f0f0cc; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; font-family: "Roboto Slab", serif; }
+      .location-hours { font-family: "Roboto Slab", serif; font-size: 0.9rem; color: #555; margin-bottom: 20px; }
+      .location-hours strong { color: #000; }
+      .location-actions { display: flex; gap: 10px; }
+      .action-button { flex: 1; padding: 12px; border: none; border-radius: 5px; font-family: "Lilita One", sans-serif; font-size: 0.9rem; text-transform: uppercase; cursor: pointer; transition: background-color 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 8px; }
+      .directions-btn { background-color: #f0f0cc; color: #000; }
+      .directions-btn:hover { background-color: #e5e5b5; }
+      .order-btn { background-color: #ff2e2e; color: white; }
+      .order-btn:hover { background-color: #e01e1e; }
+      .coming-soon { text-align: center; padding: 50px 0; margin-bottom: 50px; }
+      .coming-soon h2 { font-family: "Lilita One", sans-serif; font-size: 2.5rem; margin-bottom: 20px; color: #000; }
+      .coming-soon p { font-family: "Roboto Slab", serif; font-size: 1.1rem; max-width: 700px; margin: 0 auto 30px; line-height: 1.6; }
+      .notify-form { display: flex; max-width: 500px; margin: 0 auto; gap: 10px; }
+      .notify-form input { flex: 1; padding: 15px; border: 2px solid #ddd; border-radius: 5px; font-family: "Roboto Slab", serif; }
+      .notify-btn { padding: 15px 25px; background-color: #000; color: white; border: none; border-radius: 5px; font-family: "Lilita One", sans-serif; text-transform: uppercase; cursor: pointer; transition: background-color 0.3s ease; }
+      .notify-btn:hover { background-color: #333; }
+      @media (max-width: 768px) { .locations-header h1 { font-size: 2.8rem; } .locations-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); } .map-container { height: 400px; } .search-container { flex-direction: column; } .search-input { width: 100%; } }
+      @media (max-width: 480px) { .locations-header h1 { font-size: 2.2rem; } .locations-header p { font-size: 1rem; } .map-container { height: 300px; } .location-card { max-width: 100%; } .location-actions { flex-direction: column; } }
+    </style>
+  </head>
+
+  <body>
+    <special-header></special-header>
+
+    <section class="locations-section">
+      <div class="locations-container">
+        <div class="locations-header">
+          <h1>Our Locations</h1>
+          <p>
+            Find your nearest The Burger Bar location and enjoy the tastiest, juiciest burgers in town. With several locations across the city, we're always close by!
+          </p>
+        </div>
+
+        <div class="search-filter">
+          <h2>Find a Location</h2>
+          <div class="search-container">
+            <div class="search-input">
+              <i class="fas fa-search"></i>
+              <input type="text" placeholder="Enter your address, city, or ZIP code" />
+            </div>
+            <button class="action-button order-btn">Search</button>
+          </div>
+          <div class="filter-options">
+            <div class="filter-option active">All Locations</div>
+            <div class="filter-option">Drive-Thru</div>
+            <div class="filter-option">Dine-In</div>
+            <div class="filter-option">Delivery</div>
+            <div class="filter-option">Open Now</div>
+            <div class="filter-option">Open 24/7</div>
+          </div>
+        </div>
+
+        <div class="map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d193595.15830869428!2d-74.119763!3d40.697488!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1663581548026!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+
+        <div class="locations-grid">
+          <div class="location-card">
+            <div class="location-image">
+              <iframe src="https://www.google.com/maps?q=40.4093,49.8671&z=15&output=embed" width="100%" height="200" style="border: 0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="location-details">
+              <h3 class="location-name">Downtown</h3>
+              <p class="location-address">123 Burger Street, Downtown, Food City, FC 10001</p>
+              <div class="location-features">
+                <span class="feature-tag">Dine-In</span>
+                <span class="feature-tag">Takeaway</span>
+                <span class="feature-tag">Delivery</span>
+                <span class="feature-tag">Outdoor Seating</span>
+              </div>
+              <p class="location-hours"><strong>Hours:</strong> Mon-Sun: 11:00 - 22:00</p>
+              <div class="location-actions">
+                <button class="action-button directions-btn"><i class="fas fa-directions"></i> Directions</button>
+                <button class="action-button order-btn"><i class="fas fa-shopping-bag"></i> Order Now</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="location-card">
+            <div class="location-image">
+              <iframe src="https://www.google.com/maps?q=40.4200,49.8900&z=15&output=embed" width="100%" height="200" style="border: 0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="location-details">
+              <h3 class="location-name">Uptown</h3>
+              <p class="location-address">456 Patty Avenue, Uptown, Food City, FC 10002</p>
+              <div class="location-features">
+                <span class="feature-tag">Dine-In</span>
+                <span class="feature-tag">Takeaway</span>
+                <span class="feature-tag">Drive-Thru</span>
+                <span class="feature-tag">Delivery</span>
+              </div>
+              <p class="location-hours"><strong>Hours:</strong> Mon-Sun: 10:00 - 23:00</p>
+              <div class="location-actions">
+                <button class="action-button directions-btn"><i class="fas fa-directions"></i> Directions</button>
+                <button class="action-button order-btn"><i class="fas fa-shopping-bag"></i> Order Now</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="location-card">
+            <div class="location-image">
+              <iframe src="https://www.google.com/maps?q=40.3953,49.8822&z=15&output=embed" width="100%" height="200" style="border: 0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="location-details">
+              <h3 class="location-name">West Side</h3>
+              <p class="location-address">789 Cheese Boulevard, West Side, Food City, FC 10003</p>
+              <div class="location-features">
+                <span class="feature-tag">Dine-In</span>
+                <span class="feature-tag">Takeaway</span>
+                <span class="feature-tag">Delivery</span>
+                <span class="feature-tag">24/7</span>
+              </div>
+              <p class="location-hours"><strong>Hours:</strong> Open 24/7</p>
+              <div class="location-actions">
+                <button class="action-button directions-btn"><i class="fas fa-directions"></i> Directions</button>
+                <button class="action-button order-btn"><i class="fas fa-shopping-bag"></i> Order Now</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="location-card">
+            <div class="location-image">
+              <iframe src="https://www.google.com/maps?q=40.4000,49.8700&z=15&output=embed" width="100%" height="200" style="border: 0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="location-details">
+              <h3 class="location-name">East Side</h3>
+              <p class="location-address">321 Pickle Street, East Side, Food City, FC 10004</p>
+              <div class="location-features">
+                <span class="feature-tag">Dine-In</span>
+                <span class="feature-tag">Takeaway</span>
+                <span class="feature-tag">Delivery</span>
+                <span class="feature-tag">Kids Playground</span>
+              </div>
+              <p class="location-hours"><strong>Hours:</strong> Mon-Sun: 11:00 - 21:00</p>
+              <div class="location-actions">
+                <button class="action-button directions-btn"><i class="fas fa-directions"></i> Directions</button>
+                <button class="action-button order-btn"><i class="fas fa-shopping-bag"></i> Order Now</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="location-card">
+            <div class="location-image">
+              <iframe src="https://www.google.com/maps?q=40.4300,49.8500&z=15&output=embed" width="100%" height="200" style="border: 0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="location-details">
+              <h3 class="location-name">North Side</h3>
+              <p class="location-address">555 Bun Road, North Side, Food City, FC 10005</p>
+              <div class="location-features">
+                <span class="feature-tag">Dine-In</span>
+                <span class="feature-tag">Takeaway</span>
+                <span class="feature-tag">Drive-Thru</span>
+                <span class="feature-tag">Delivery</span>
+              </div>
+              <p class="location-hours"><strong>Hours:</strong> Mon-Sun: 10:00 - 22:00</p>
+              <div class="location-actions">
+                <button class="action-button directions-btn"><i class="fas fa-directions"></i> Directions</button>
+                <button class="action-button order-btn"><i class="fas fa-shopping-bag"></i> Order Now</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="location-card">
+            <div class="location-image">
+              <iframe src="https://www.google.com/maps?q=40.3800,49.9000&z=15&output=embed" width="100%" height="200" style="border: 0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="location-details">
+              <h3 class="location-name">South Side</h3>
+              <p class="location-address">888 Lettuce Lane, South Side, Food City, FC 10006</p>
+              <div class="location-features">
+                <span class="feature-tag">Dine-In</span>
+                <span class="feature-tag">Takeaway</span>
+                <span class="feature-tag">Delivery</span>
+                <span class="feature-tag">Outdoor Seating</span>
+              </div>
+              <p class="location-hours"><strong>Hours:</strong> Mon-Sun: 11:00 - 22:00</p>
+              <div class="location-actions">
+                <button class="action-button directions-btn"><i class="fas fa-directions"></i> Directions</button>
+                <button class="action-button order-btn"><i class="fas fa-shopping-bag"></i> Order Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="coming-soon">
+          <h2>New Locations Coming Soon</h2>
+          <p>
+            We're growing! The Burger Bar will be coming to more neighborhoods soon. Sign up to be notified when a location opens near you.
+          </p>
+          <div class="notify-form">
+            <input type="email" placeholder="Enter your email address" />
+            <button class="notify-btn">Notify Me</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <special-footer></special-footer>
+
+    <script src="/js/mobile-nav.js"></script>
+    <script src="/js/header.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const filterOptions = document.querySelectorAll(".filter-option");
+        filterOptions.forEach((option) => {
+          option.addEventListener("click", function () {
+            filterOptions.forEach((opt) => opt.classList.remove("active"));
+            this.classList.add("active");
+            alert(`Filter: ${this.textContent}`);
+          });
+        });
+
+        const searchButton = document.querySelector(".search-container .order-btn");
+        const searchInput = document.querySelector(".search-input input");
+        searchButton.addEventListener("click", function () {
+          const searchValue = searchInput.value.trim();
+          if (searchValue) {
+            alert(`Searching locations: ${searchValue}`);
+          } else {
+            alert("Please enter an address to search");
+          }
+        });
+
+        const directionButtons = document.querySelectorAll(".directions-btn");
+        const orderButtons = document.querySelectorAll(".location-actions .order-btn");
+
+        directionButtons.forEach((button) => {
+          button.addEventListener("click", function () {
+            const locationName = this.closest(".location-details").querySelector(".location-name").textContent;
+            alert(`Getting directions to ${locationName}`);
+          });
+        });
+
+        orderButtons.forEach((button) => {
+          button.addEventListener("click", function () {
+            const locationName = this.closest(".location-details").querySelector(".location-name").textContent;
+            alert(`Ordering from ${locationName}`);
+          });
+        });
+
+        const notifyButton = document.querySelector(".notify-btn");
+        const notifyInput = document.querySelector(".notify-form input");
+        notifyButton.addEventListener("click", function () {
+          const email = notifyInput.value.trim();
+          if (email) {
+            alert(`Thank you! We'll notify ${email} when a new location opens.`);
+            notifyInput.value = "";
+          } else {
+            alert("Please enter your email address");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
